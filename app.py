@@ -5,21 +5,20 @@ app = Flask(__name__)
 
 LOG_FILE = "keystrokes.log"
 
-@app.route("/log", methods=["GET", "POST"])
+@app.route("/log", methods=["POST"])
 def log_key():
-    if request.method == "POST":
-        data = request.json   # always assign first
+    data = request.json   # always assign first
 
-        if not data or "time" not in data or "text" not in data:
-            return jsonify({"status": "error", "message": "Invalid payload"}), 400
+    if not data or "time" not in data or "text" not in data:
+        return jsonify({"status": "error", "message": "Invalid payload"}), 400
 
-        time = data["time"]
-        text = data["text"]
+    time = data["time"]
+    text = data["text"]
 
-        with open(LOG_FILE, "a") as f:
-            f.write(time + '\n' + '  ' + text + '\n')
+    with open(LOG_FILE, "a") as f:
+        f.write(time + '\n' + '  ' + text + '\n')
 
-        return jsonify({"status": "ok", "logged": text})
+    return jsonify({"status": "ok", "logged": text})
     # else:
     #     return get_logs()
 
